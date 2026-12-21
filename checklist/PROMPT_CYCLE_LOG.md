@@ -2938,3 +2938,15 @@
   - Added `'APM-01 DC'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
 
 - **Status:** Completed and verified.
+
+
+### Prompt #152: Remove Unused `gcp/environment.js` Shim from Local POC Repo
+- **Date / Timestamp:** 2026-12-21T16:22:00+05:30
+- **User Request:**
+  - Confirm GCP Cloud Run (`deploybot-apm02`) uses `environments.js` only, and remove `gcp/environment.js` from the local `gcp/` folder.
+
+- **Activities:**
+  - Removed `gcp/environment.js` via `git rm`.
+  - Verified `node gcp/test_routing.js` passes all 11 test suites.
+
+- **Status:** Completed and verified.
