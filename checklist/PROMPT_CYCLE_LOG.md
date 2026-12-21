@@ -2950,3 +2950,15 @@
   - Verified `node gcp/test_routing.js` passes all 11 test suites.
 
 - **Status:** Completed and verified.
+
+
+### Prompt #153: Configure `APM-01 DC AddIn` Teams Channel ID & Channel Name in GCP Bot
+- **Date / Timestamp:** 2026-12-21T16:58:00+05:30
+- **User Request:**
+  - Update `APM-01 DC AddIn` `channelId` in `gcp/` in the POC repo (`19:4569c4a22c634fbe9dffc99366ce4844@thread.tacv2`) without touching the GCP backup folder.
+
+- **Activities:**
+  - Updated `apm01_dc_addin` in [`gcp/environments.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/environments.js) with `channelId: '19:4569c4a22c634fbe9dffc99366ce4844@thread.tacv2'`, `channelName: 'APM-01 DC AddIn'`, and `'apm-01 dc addin deployment'` in `aliases`.
+  - Added `'APM-01 DC AddIn'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
+
+- **Status:** Completed and verified.

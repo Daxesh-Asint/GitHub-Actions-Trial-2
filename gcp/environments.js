@@ -228,12 +228,12 @@ const ENVIRONMENTS = [
   {
     id: 'apm01_dc_addin',
     name: 'APM-01 DC AddIn',
-    channelId: '',
-    channelName: 'APM-01 DC AddIn Deployment',
+    channelId: '19:4569c4a22c634fbe9dffc99366ce4844@thread.tacv2',
+    channelName: 'APM-01 DC AddIn',
     dispatchEvent: 'trigger_apm01_dc_addin_deployment',
     tenantBranch: 'tenant/asint-apm-01-dc-addin',
     baseBranch: 'main-dc-addin',
-    aliases: ['apm-01 dc addin', 'apm01 dc addin', 'apm-01-dc-addin', 'apm01-dc-addin', 'apm01dcaddin', 'asint-apm-01-dc-addin', 'apm 01 dc addin', 'apm01 addin', 'apm-01 addin', 'apm01-addin'],
+    aliases: ['apm-01 dc addin', 'apm01 dc addin', 'apm-01-dc-addin', 'apm01-dc-addin', 'apm01dcaddin', 'asint-apm-01-dc-addin', 'apm 01 dc addin', 'apm01 addin', 'apm-01 addin', 'apm01-addin', 'apm-01 dc addin deployment'],
     webhookEnvVar: 'TEAMS_WEBHOOK_APM01_DC_ADDIN_1'
   },
   {
