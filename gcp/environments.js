@@ -217,12 +217,12 @@ const ENVIRONMENTS = [
   {
     id: 'apm01_dc',
     name: 'APM-01 DC',
-    channelId: '',
-    channelName: 'APM-01 DC Deployment',
+    channelId: '19:1476ed10dbdc40e4ac86664eba9d7b02@thread.tacv2',
+    channelName: 'APM-01 DC',
     dispatchEvent: 'trigger_apm01_dc_deployment',
     tenantBranch: 'tenant/asint-apm-01-dc',
     baseBranch: 'main-dc',
-    aliases: ['apm-01 dc', 'apm01 dc', 'apm-01-dc', 'apm01-dc', 'apm01dc', 'asint-apm-01-dc', 'apm 01 dc'],
+    aliases: ['apm-01 dc', 'apm01 dc', 'apm-01-dc', 'apm01-dc', 'apm01dc', 'asint-apm-01-dc', 'apm 01 dc', 'apm-01 dc deployment'],
     webhookEnvVar: 'TEAMS_WEBHOOK_APM01_DC_1'
   },
   {

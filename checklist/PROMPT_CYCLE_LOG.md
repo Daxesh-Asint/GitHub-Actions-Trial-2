@@ -2436,3 +2436,505 @@
   - [`checklist/PROMPT_CYCLE_LOG.md`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/checklist/PROMPT_CYCLE_LOG.md)
 
 - **Status:** Adjustments completed, ready for user review and confirmation.
+
+
+---
+
+### Prompt #110: Company Repository Rollout - 4 PRs for Dynamic Deployment Consolidation
+- **Date / Timestamp:** 2026-11-18T12:00:00+05:30
+- **User Request:**
+  - Execute rollout of dynamic deployment consolidation across the 4 base streams (`dev`, `main`, `main-dc`, `main-dc-addin`) in the official company repository (`StillSomehowSane/asint_ais`).
+  - Create dedicated branches with source-indicative names.
+  - Add `.github/environments.json` and `.github/workflows/deploy_tenant.yml` (pure `repository_dispatch` for Jarvis bot, zero `workflow_dispatch`).
+  - Do NOT include `cf-apps.json`.
+  - Remove all 42 legacy `deploy_<tenant>.yml` caller files.
+  - Apply the exact confirmed human-readable commit message, PR title, and PR description.
+  - Raise all 4 PRs and leave them open for user review without merging.
+
+- **Activities & PR Deliverables in `StillSomehowSane/asint_ais`:**
+  1. **Stream 1: `dev` Base Stream**
+     - Branch: `feature/dev-single-deployment-workflow` (created from `origin/dev`)
+     - Commit: `9412836b7a` (`Consolidate 42 deployment workflows into single deploy_tenant workflow`)
+     - Pull Request: [PR #20111](https://github.com/StillSomehowSane/asint_ais/pull/20111) (Target: `dev` <- Head: `feature/dev-single-deployment-workflow`)
+  2. **Stream 2: `main` Base Stream**
+     - Branch: `feature/main-single-deployment-workflow` (created from `origin/main`)
+     - Commit: `f4e6d1f87e` (`Consolidate 42 deployment workflows into single deploy_tenant workflow`)
+     - Pull Request: [PR #20112](https://github.com/StillSomehowSane/asint_ais/pull/20112) (Target: `main` <- Head: `feature/main-single-deployment-workflow`)
+  3. **Stream 3: `main-dc` Base Stream**
+     - Branch: `feature/main-dc-single-deployment-workflow` (created from `origin/main-dc`)
+     - Commit: `2cbc4a958c` (`Consolidate 42 deployment workflows into single deploy_tenant workflow`)
+     - Pull Request: [PR #20113](https://github.com/StillSomehowSane/asint_ais/pull/20113) (Target: `main-dc` <- Head: `feature/main-dc-single-deployment-workflow`)
+  4. **Stream 4: `main-dc-addin` Base Stream**
+     - Branch: `feature/main-dc-addin-single-deployment-workflow` (created from `origin/main-dc-addin`)
+     - Commit: `015dc845b7` (`Consolidate 42 deployment workflows into single deploy_tenant workflow`)
+     - Pull Request: [PR #20114](https://github.com/StillSomehowSane/asint_ais/pull/20114) (Target: `main-dc-addin` <- Head: `feature/main-dc-addin-single-deployment-workflow`)
+  - **Verification:**
+    - Zero unexpected file modifications across all 4 branches.
+    - `cf-apps.json` excluded.
+    - Exactly 42 legacy callers deleted per branch (-764 lines) and replaced with `.github/environments.json` and `.github/workflows/deploy_tenant.yml` (+411 lines).
+    - Working tree restored to `dev`.
+
+- **Files Modified / Created per PR:**
+  - Added: `.github/environments.json`, `.github/workflows/deploy_tenant.yml`
+  - Removed: 42 files (`deploy_ais02_dc.yml` through `merge_dev_to_tenant_ais02.yml`)
+  - [`checklist/PROMPT_CYCLE_LOG.md`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/checklist/PROMPT_CYCLE_LOG.md)
+
+- **Status:** All 4 company repository Pull Requests successfully created and open for review.
+
+
+### Prompt #111: Analysis of APM-02 Deployment Flow and Merge Conflict Possibilities
+- **Date / Timestamp:** 2026-11-18T12:09:00+05:30
+- **User Request:**
+  - Inquire whether merge conflicts can occur during the APM-02 deployment flow when merging from the newly created `snapshot` branch into the `tenant/asint-apm-02-v2` branch.
+  - Ask for analysis of the flow and conflict risks before proceeding.
+
+- **Investigation & Findings:**
+  - Analyzed APM-02 workflows: `apm02_1_create_and_wait.yml`, `apm02_3_finalize_cycle.yml`, `apm02_4_conflict_monitor.yml`, `apm02_5_apm02_conflict_monitor.yml`, and `auto_merge_conflict_resolver.yml`.
+  - Confirmed that merge conflicts between `snapshot` and `tenant/asint-apm-02-v2` are indeed possible and can occur due to:
+    1. Direct commits or emergency hotfixes pushed directly to `tenant/asint-apm-02-v2`.
+    2. Incomplete or failed previous cycles where a snapshot merged into the tenant branch but failed before syncing back to `main`.
+    3. Custom tenant-level modifications in shared files (e.g., `mta.yaml`, `xs-security.json`).
+    4. Overlapping cherry-picked commits applied during the waiting window.
+  - Identified that the repository already has dedicated automated guardrails:
+    - Step 8 in `apm02_1_create_and_wait.yml` polls PR mergeability and labels conflicts as `APM-02 Pre-Deploy Blocked (Conflicts)`.
+    - `apm02_5_apm02_conflict_monitor.yml` monitors pre-deploy PRs on `tenant/asint-apm-02-v2` and coordinates auto-merge once conflicts are manually resolved.
+    - `auto_merge_conflict_resolver.yml` handles notifications and post-resolution automation.
+
+- **Files Analyzed:**
+  - [`AIS/asint_ais/.github/workflows/apm02_1_create_and_wait.yml`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/AIS/asint_ais/.github/workflows/apm02_1_create_and_wait.yml)
+  - [`AIS/asint_ais/.github/workflows/apm02_3_finalize_cycle.yml`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/AIS/asint_ais/.github/workflows/apm02_3_finalize_cycle.yml)
+  - [`AIS/asint_ais/.github/workflows/apm02_5_apm02_conflict_monitor.yml`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/AIS/asint_ais/.github/workflows/apm02_5_apm02_conflict_monitor.yml)
+  - [`AIS/asint_ais/.github/workflows/auto_merge_conflict_resolver.yml`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/AIS/asint_ais/.github/workflows/auto_merge_conflict_resolver.yml)
+  - [`checklist/PROMPT_CYCLE_LOG.md`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/checklist/PROMPT_CYCLE_LOG.md)
+
+- **Status:** Detailed explanation prepared for user review.
+
+
+### Prompt #112: Support Ticket ST-2581 Breakdown and Task Creation
+- **Date / Timestamp:** 2026-11-18T12:16:00+05:30
+- **User Request:**
+  - Assist in structuring and creating clear, actionable sub-tasks for Support Ticket `ST-2581` ("Optimization of github actions" added by Alisha Verma under Product Suite `DevOps & BTP`).
+  - Ticket Scope:
+    1. Consolidating 42 deployment workflows into one workflow and one configuration file (`environments.json`).
+    2. Step-by-step phased rollout across branches/tenants.
+    3. Remediation of security issues in the Teams notification workflow.
+    4. Reduction of GitHub Actions runner runtime and minutes.
+
+- **Status:** Creating structured sub-task recommendations aligned with ticket scope.
+
+
+### Prompt #113: Format Completed Tasks 1, 2, and 3 for Ticket ST-2581
+- **Date / Timestamp:** 2026-11-18T12:21:00+05:30
+- **User Request:**
+  - Provide short, clean, human-readable one-liner task titles/descriptions for the three completed tasks (consolidation, POC validation, and raising PRs across base streams) to add directly to the support ticket task list.
+
+- **Status:** Generated concise task lines for ticket entry.
+
+
+### Prompt #114: Draft Review and Approval Message for PRs to Alisha Verma
+- **Date / Timestamp:** 2026-11-18T12:33:00+05:30
+- **User Request:**
+  - Craft a clear, professional, human-readable review and approval request message to Alisha Verma for the PR(s) raised in `StillSomehowSane/asint_ais`.
+  - User showed screenshot with initial draft for PR #20111.
+
+- **Status:** Formulating polished message options (both single PR #20111 and all 4 PRs).
+
+
+### Prompt #115: Proofread and Polish Review Request Message for Alisha & Sharan
+- **Date / Timestamp:** 2026-11-18T12:39:00+05:30
+- **User Request:**
+  - Polish the user's drafted message to Alisha and Sharan requesting review and approval for PR #20111.
+  - Fix grammatical flow ("raised a PR to consolidate" instead of "raised PR to clubbed", "replaces" instead of "replace").
+
+- **Status:** Delivered polished copy-ready message.
+
+
+### Prompt #116: Adjust Message to Use "Club"
+- **Date / Timestamp:** 2026-11-18T12:39:30+05:30
+- **User Request:**
+  - Adjust the message to retain the user's preferred word "club" ("I have raised a PR to club the deployment workflows").
+
+- **Status:** Delivered revised message with exact requested wording.
+
+
+### Prompt #117: Analysis of Sharan's Feedback on GitHub Actions Minutes & Running Time
+- **Date / Timestamp:** 2026-11-19T11:33:00+05:30
+- **User Request:**
+  - User shared screenshot of Teams discussion with Sharan N and Alisha Verma.
+  - Sharan's feedback:
+    > "Sure Daxesh, thanks. Seems like this will not help us reduce any github actions mins, it's files > json conversions. Can we look into this request please: 'Thanks Alisha, also check how can we reduce the running time, which is eating up all our action minutes'."
+  - Alisha responded: "Yes Sharan, We are looking into it."
+  - User needs analysis of what is consuming GitHub Actions minutes, why running time is long, and actionable solutions to drastically reduce GitHub Actions minutes.
+
+- **Status:** Analyzing workflows, run history, and minute consumption across repositories.
+
+
+### Prompt #118: Focus Scope Exclusively on Deployment Automation Workflows
+- **Date / Timestamp:** 2026-11-19T12:08:00+05:30
+- **User Request:**
+  - Explicitly restrict the scope of optimization to our deployment automation files only (`deploy_tenant.yml`, `_auto_merge.yml`, APM-02 family, notification workflows, etc.).
+  - Exclude application build and testing workflows (`build.yml`, `cds_schema_diff.yml`, `checktests.yml`, `ui-test-check.yml`, `hana-tests.yml`) as they belong to different teams.
+  - Investigate running time and GitHub Actions minute consumption strictly within the deployment automation workflows.
+
+- **Status:** Analyzing deployment automation files for runtime and minute reductions.
+
+
+### Prompt #119: Investigate AIS-02 DC Deployment Failure and Draft RCA Message
+- **Date / Timestamp:** 2026-11-20T16:04:30+05:30
+- **User Request:**
+  - Investigate the failure of the AIS-02 DC deployment reported by a colleague.
+  - Determine the root cause (RCA).
+  - Provide a concise update message to share with the team confirming deployment status with a one-line RCA.
+
+- **Status:** Investigating deployment workflow runs, PR status, and execution logs.
+
+
+### Prompt #120: Analyze and Test `require-tests-in-pr` Workflow Optimization in POC Repo
+- **Date / Timestamp:** 2026-11-23T11:45:00+05:30
+- **User Request:**
+  - Colleague shared an updated `require-tests-in-pr` workflow to reduce GitHub Actions runtime.
+  - User requested:
+    1. First explain exactly what this file does.
+    2. Replace the old file in the POC repository only (`just-for-poc-GitHub-`).
+    3. Run tests / compare behavior and runtime between old file and new file.
+    4. Provide clear results and explanation.
+    5. Work strictly in POC REPO only.
+
+- **Status:** Analyzing old vs new workflow implementations in POC repo.
+
+
+### Prompt #121: Execute Comparative Testing of `require-tests-in-pr` in POC Repo
+- **Date / Timestamp:** 2026-11-23T11:50:00+05:30
+- **User Request:**
+  - Proceed with setting up and testing both old and new workflows in POC repository only (`just-for-poc-GitHub-`).
+  - Measure runtime, observe behavior, and report test results.
+
+- **Status:** Setting up baseline and executing test scenarios in POC repo.
+
+
+- **Comparative Test Results in POC Repo (`Daxesh-Asint/GitHub-Actions-Trial-2`):**
+  1. **Baseline Old Workflow (`checktests.yml` with `_pr_gate.yml`):**
+     - Run ID: `45123489469` on PR #1142
+     - Architecture: 2 separate jobs (`gate-tests / gate` and `Check for Tests in PR`).
+     - Duration: 14s.
+     - Behavior: Failed on missing test file (`sample_service.js`), posted PR failure comment.
+  2. **Optimized New Workflow (`require-tests-in-pr` with inlined gate & concurrency):**
+     - Run ID: `45123638307` on PR #1142
+     - Architecture: 1 single consolidated job.
+     - Duration: 7s (~50% reduction in total job time, eliminates second runner allocation).
+     - Behavior: Failed accurately with missing test comment.
+  3. **Resolution Test (Pass Scenario):**
+     - Run ID: `45123704342` and `45123719038`
+     - Action: Added `sample_service.test.js`.
+     - Result: Succeeded (Green) in 8s. Posted `✅ All test checks passed` comment.
+  4. **Draft PR Skip Verification:**
+     - Run ID: `45123797462` on Draft PR #1143
+     - Result: Skipped in 1 second without provisioning runner VM (`draft == false` evaluated at job level).
+  5. **Cleanup:**
+     - Closed test PRs #1142 and #1143; deleted temporary branches; POC repo restored to `dev`.
+
+- **Conclusion:** The new workflow is 100% functional, backwards-compatible, eliminates redundant runner jobs, cancels superseded commits, and saves significant Actions runner minutes on every PR.
+
+
+### Prompt #122: Test `require-tests-in-pr` with Concurrency Commented Out in POC Repo
+- **Date / Timestamp:** 2026-11-23T14:32:00+05:30
+- **User Request:**
+  - Comment out the `concurrency` block (`group` and `cancel-in-progress: true`) in `.github/workflows/checktests.yml` in POC repo.
+  - Run all possible scenarios for testing (missing tests, matching tests, non-code files, rapid commits, draft PR).
+  - Measure and report exact runtime times and behavior for each scenario.
+
+- **Status:** Commenting out concurrency block and executing comprehensive scenario suite in POC repo.
+
+
+- **Scenario Results (With Concurrency Commented Out):**
+  1. **Scenario 1: Source code modified without test (`feature_service.js`)**
+     - Run ID: `45143528414` (PR #1144)
+     - Duration: **7 seconds**
+     - Result: Failed as expected; posted failure comment: `❌ JavaScript: missing test files (*test.js / *Test.js)`.
+  2. **Scenario 2: Matching test file added (`feature_service.test.js`)**
+     - Run ID: `45143614883` (PR #1144)
+     - Duration: **5 seconds** (total job runtime ~9s wall-clock)
+     - Result: Succeeded (Green); posted PR comment: `✅ All test checks passed.`.
+  3. **Scenario 3: Non-code file changes only (`NOTES.md`)**
+     - Run ID: `45143728111` (PR #1144)
+     - Duration: **5 seconds** (total job runtime ~8s wall-clock)
+     - Result: Succeeded (Green); test check skipped as no JS/Java source changed.
+  4. **Scenario 4: Rapid consecutive commit pushes (Key Concurrency Comparison)**
+     - Commits pushed: Commit 1 (`RAPID_1.txt`) & Commit 2 (`RAPID_2.txt`) in quick succession.
+     - Run ID for Commit 1: `45143847787` (Duration: **8 seconds**) -> Ran to full completion.
+     - Run ID for Commit 2: `45143861446` (Duration: **11 seconds**) -> Ran to full completion.
+     - **Key Finding:** With `concurrency` commented out, **both runs executed to full completion concurrently**, consuming double runner minutes (8s + 11s = 19s total runner time). When `concurrency` is enabled, the first run is cancelled immediately, saving the wasted runtime of superseded runs.
+  5. **Scenario 5: Draft PR (`test/draft-no-concurrency`)**
+     - PR #1145 (Draft)
+     - Result: Zero runner time / 0 checks allocated. Skipped instantly via `if: github.event.pull_request.draft == false`.
+  6. **Cleanup:**
+     - Closed PRs #1144 and #1145; deleted temporary test branches; POC repo restored to clean `dev`.
+
+- **Status:** All requested testing completed and verified in POC repository only.
+
+
+### Prompt #123: Pros & Cons Analysis of Removing `wait-min` in APM-02 Deployment Workflow
+- **Date / Timestamp:** 2026-11-23T15:03:00+05:30
+- **User Request:**
+  - Analyze the proposal to remove the automated `wait-min` (polling sleep loop) in the APM-02 deployment workflow (`apm02_1_create_and_wait.yml`) to reduce GitHub Actions runtime/minutes.
+  - Evaluate trade-offs: massive reduction in GitHub Actions runner time vs. increased manual effort where developers must explicitly execute `@Jarvis deploy now` in Teams.
+  - Provide a clear, comprehensive Pros and Cons analysis.
+
+- **Status:** Formulating balanced, highly structured Pros and Cons assessment.
+
+
+### Prompt #124: Strong Defense and Justification for Retaining `wait-min` in APM-02
+- **Date / Timestamp:** 2026-11-23T15:13:00+05:30
+- **User Request:**
+  - Formulate a strong, persuasive argument specifically highlighting the downsides (cons) of removing `wait-min` to justify keeping the automated timer in place.
+  - Key arguments:
+    1. Financial reality: Workflows run on a self-hosted AWS EC2 `t3.small` instance with a flat fixed cost of ~$20/month running 24/7. Long runs do not increase cloud or GitHub Actions billing.
+    2. Operational overhead: Developers are deeply accustomed to the automated flow. Removing it introduces unnecessary manual workload (forcing manual `@Jarvis deploy now` commands in the APM-02 channel).
+    3. CI/CD best practice: Regressing from full automation to manual human coordination increases the risk of forgotten releases or premature deployments.
+
+- **Status:** Drafting clear, executive-ready justification to present to Sharan and the leadership team.
+
+
+### Prompt #125: Short & Sweet Pros/Cons on Removing `wait-min` (Weighted on Cons)
+- **Date / Timestamp:** 2026-11-23T15:17:00+05:30
+- **User Request:**
+  - Provide a concise, copy-ready Pros and Cons summary of removing `wait-min` from APM-02.
+  - Keep it short and sweet for easy team consumption.
+  - Place heavy weight on Cons (highlighting flat $20/month EC2 cost, zero cost savings, increased manual developer workload, risk of forgotten/premature deploys) to guide team consensus toward keeping `wait-min`.
+
+- **Status:** Delivered concise, heavily weighted Pros/Cons summary.
+
+
+### Prompt #126: Simplify Pros/Cons into Short, Sweet, Easy English
+- **Date / Timestamp:** 2026-11-23T15:22:00+05:30
+- **User Request:**
+  - Rewrite the Pros/Cons summary into very short, sweet, simple, easy-to-read English for team communication.
+
+- **Status:** Delivered simplified copy-ready summary.
+
+
+### Prompt #127: Formulate Message for Sharan Regarding APM-02 `wait-min` Evaluation
+- **Date / Timestamp:** 2026-11-23T15:28:00+05:30
+- **User Request:**
+  - Create a cohesive, polished message addressed to Sharan incorporating the introductory context and the clear, simple Pros & Cons of removing `wait-min`.
+
+- **Status:** Delivered complete copy-ready message for Sharan.
+
+
+### Prompt #128: Polish Call-to-Action for Leads & Developers (Sarath, Bharat, Deepak)
+- **Date / Timestamp:** 2026-11-23T15:43:00+05:30
+- **User Request:**
+  - Polish the call-to-action tag directed to Sarath, Bharat, Deepak, and the wider developer group requesting their input on whether to keep or remove the automated waiting window.
+
+- **Status:** Delivered polished copy-ready text for team tag.
+
+
+### Prompt #129: Add Loss of Extend/Reduce Waiting Time Option to Cons List
+- **Date / Timestamp:** 2026-11-23T15:53:00+05:30
+- **User Request:**
+  - Add a new point to the Cons list stating that developers lose the option to extend or reduce the waiting window (which currently exists via `apm02_2_extend_wait.yml` / Jarvis bot).
+  - Place it in an appropriate position in the Cons list and update the full message.
+
+- **Status:** Integrated new point into the Cons list and provided updated complete message.
+
+
+### Prompt #130: Analysis of Moving `checktests` and `cds_schema_diff` to Self-Hosted Runner
+- **Date / Timestamp:** 2026-11-23T16:53:00+05:30
+- **User Request:**
+  - Sharan asked: "can you move checktests and cds_schema_diff to selfhosted? any impacts? But see if our self-hosted runners can handle checktests and cds_schema_diff? And so this optimizing Jarvis thing will help self-hosted runner to handle other heavy loads."
+  - Alisha asked Daxesh to verify and update in the channel.
+  - User requested analysis of whether the self-hosted runner (AWS EC2 `t3.small`) can handle `checktests` and `cds_schema_diff`, what the impacts/risks are, and how to respond.
+
+- **Status:** Investigating system requirements, dependencies, and resource constraints of `checktests` and `cds_schema_diff` on `t3.small`.
+
+
+### Prompt #131: Analysis of EC2 Runner Terminal Screenshot (`free -g` and Disk Space)
+- **Date / Timestamp:** 2026-11-23T16:57:00+05:30
+- **User Request:**
+  - Analyze the terminal screenshot uploaded by the user from the self-hosted EC2 runner (`ubuntu@ip-172-31-27-14`).
+  - Explain what the output means regarding system resources, memory, swap space, and disk capacity.
+
+- **Status:** Evaluated system capacity confirming 7 GB swap and 8.9 GB disk availability.
+
+
+### Prompt #132: Formulate Reply to Sharan on Moving Workflows to Self-Hosted
+- **Date / Timestamp:** 2026-11-23T17:03:00+05:30
+- **User Request:**
+  - Craft a clear, professional reply to Sharan confirming that self-hosted runners (8 configured runners, 7GB swap, 8.9GB free disk) can handle `cds_schema_diff` and `checktests`.
+  - State that for future heavier workloads, upgrading from `t3.small` (2GB RAM, 30GB disk) to `t3.medium` will be needed.
+  - Propose switching these two workflows to self-hosted, monitoring them for a few days, and reverting if any instability arises.
+
+- **Status:** Delivered polished copy-ready message for Sharan.
+
+
+### Prompt #133: Explanation of Sharan's Comment on "Optimizing Jarvis Thing"
+- **Date / Timestamp:** 2026-11-23T17:06:00+05:30
+- **User Request:**
+  - Explain the meaning and intent behind Sharan's statement: "And so this optimizing Jarvis thing will help self-hosted runner to handle other heavy loads".
+
+- **Status:** Analyzed context and delivered clear, plain-English breakdown of Sharan's thought process.
+
+
+### Prompt #134: Clarification on EC2 Fixed Cost vs GitHub Actions Billed Minutes
+- **Date / Timestamp:** 2026-11-23T17:08:00+05:30
+- **User Request:**
+  - Clarify whether moving `checktests` and `cds_schema_diff` to the self-hosted EC2 runner keeps the EC2 cost at the flat $20 while reducing overall GitHub Actions billing.
+
+- **Status:** Explained the dual financial benefit: zero extra cost on EC2 and immediate reduction in GitHub Actions billed minutes.
+
+
+### Prompt #135: Short & Sweet Message for Sharan on Self-Hosted Workflows
+- **Date / Timestamp:** 2026-11-23T17:09:00+05:30
+- **User Request:**
+  - Condense and polish the message to Sharan regarding moving `checktests` and `cds_schema_diff` to self-hosted runners into a concise, professional, copy-ready format.
+
+- **Status:** Delivered short and sweet copy-ready message.
+
+
+### Prompt #136: Explanation of `free -g` Rounding and Memory Verification
+- **Date / Timestamp:** 2026-11-23T17:15:00+05:30
+- **User Request:**
+  - Inquire whether `total: 1` under `free -g` means the server has only 1 GB of RAM.
+  - Explain Linux integer rounding behavior for `free -g` and provide the command to check exact RAM (`free -h` or `free -m`).
+
+- **Status:** Explained `-g` flag truncation and provided verification commands (`free -h`).
+
+
+### Prompt #137: Cost Comparison Model (GitHub-Hosted vs Self-Hosted vs Hybrid) for Sharan
+- **Date / Timestamp:** 2026-11-23T19:36:00+05:30
+- **User Request:**
+  - Analyze Sharan's request from Teams:
+    1. Check concurrency impact if 5 PRs are open at once waiting for code checks.
+    2. Provide a quick price comparison across 3 models based on current month usage:
+       - Scenario A: 100% Fully GitHub-Hosted
+       - Scenario B: Current setup (Self-hosted EC2 for deployments + GitHub-hosted for CI/PR checks)
+       - Scenario C: Optimized setup (Moving `checktests` and `cds_schema_diff` to self-hosted)
+
+- **Status:** Investigating billing rates, monthly usage statistics, and calculating exact cost comparisons across the 3 scenarios.
+
+
+### Prompt #138: GitHub Actions Free Included Minutes for Private Repositories
+- **Date / Timestamp:** 2026-11-23T19:41:00+05:30
+- **User Request:**
+  - Clarify the number of free included GitHub Actions runtime minutes provided for private repositories across plan tiers.
+
+- **Status:** Detailed breakdown of included minutes by GitHub plan tier (Free: 2,000 mins; Team: 3,000 mins; Enterprise: 50,000 mins).
+
+
+### Prompt #139: Official GitHub Documentation on Actions Billing & Included Minutes
+- **Date / Timestamp:** 2026-11-23T19:44:00+05:30
+- **User Request:**
+  - Provide official GitHub documentation links detailing GitHub Actions free included minutes, per-minute pricing for private repositories, and self-hosted runner terms.
+
+- **Status:** Shared official GitHub Docs URLs and exact excerpts.
+
+
+### Prompt #140: Explanation of GitHub's Updated Compute Billing Model ($18 USD = 3,000 Linux Minutes)
+- **Date / Timestamp:** 2026-11-23T19:52:00+05:30
+- **User Request:**
+  - Explain why the uploaded GitHub documentation table shows "$18 USD" instead of "3,000 minutes".
+  - Show how GitHub's new unified compute budget ($18 USD for GitHub Team at $0.006/min for Linux) directly translates to 3,000 minutes.
+
+- **Status:** Explained dollar credit model and verified exact calculation.
+
+
+### Prompt #141: Clarification on Free Quota vs Overage Billing
+- **Date / Timestamp:** 2026-11-23T19:56:00+05:30
+- **User Request:**
+  - Clarify whether using or not using the monthly free quota impacts billing.
+  - Explain the threshold between the included quota ($0 extra) and overage billing when usage exceeds the monthly allowance.
+
+- **Status:** Explained "use-it-or-lose-it" included quota mechanics and why exceeding the limit incurs extra charges.
+
+
+### Prompt #142: Recalculate Quota and Impact for Personal GitHub Free Account (`StillSomehowSane`)
+- **Date / Timestamp:** 2026-11-23T20:00:00+05:30
+- **User Request:**
+  - Update analysis considering that `StillSomehowSane/asint_ais` is hosted on a director's personal GitHub Free account (Ashweyth), not an Organization or Enterprise account.
+  - Recalculate monthly free minutes (2,000 minutes / $12 USD) and assess why Sharan's optimization request is so critical under this constrained quota.
+
+- **Status:** Evaluated 2,000-minute personal account constraint and updated cost/strategy model.
+
+
+### Prompt #143: Identify GitHub-Hosted Runner Type Used by Company Repository
+- **Date / Timestamp:** 2026-11-23T20:02:00+05:30
+- **User Request:**
+  - Identify which GitHub-hosted runner type the company repository (`StillSomehowSane/asint_ais`) is using based on repository settings and workflow definitions.
+
+- **Status:** Identified Standard GitHub-hosted Linux runners (`ubuntu-latest`: 2 vCPUs, 7 GB RAM).
+
+
+### Prompt #144: Official GitHub Documentation for Standard Runner Hardware Specs & Rates
+- **Date / Timestamp:** 2026-11-23T20:04:00+05:30
+- **User Request:**
+  - Provide official GitHub documentation links verifying the standard runner hardware specifications (2 vCPUs, 7 GB RAM, 14 GB SSD) and per-minute billing rate ($0.006/min for Linux).
+
+- **Status:** Provided official GitHub Docs links and exact quotes.
+
+
+### Prompt #145: Exact Cost Calculations for GitHub Team Plan (3,000 Free Minutes)
+- **Date / Timestamp:** 2026-11-23T20:28:00+05:30
+- **User Request:**
+  - Calculate exact monthly costs for Sharan's three questions under the confirmed GitHub Team plan (3,000 free Linux minutes/month, then $0.006/min):
+    1. Fully GitHub-hosted
+    2. Current hybrid setup (Self-hosted for deployments + GitHub-hosted for CI)
+    3. Moving `checktests` and `cds_schema_diff` to self-hosted
+  - Present results in a short, clear, easy-to-read format starting with the GitHub Team baseline statement.
+
+- **Status:** Delivered exact calculations and copy-ready reply for Sharan.
+
+
+### Prompt #146: Real Usage Analysis & Pricing Breakdown from Live GitHub Metrics (Nov 1–23)
+- **Date / Timestamp:** 2026-11-23T20:39:00+05:30
+- **User Request:**
+  - Analyze the live GitHub Actions usage metrics table from `StillSomehowSane/asint_ais` (`/actions/metrics/usage`) covering Nov 1 to Nov 23.
+  - Calculate exact spend and minutes breakdown across hosted vs. self-hosted runners.
+  - Determine exact cost till Nov 23 under the 3,000 free minutes plan.
+
+- **Status:** Evaluated live metrics: 2,231 hosted minutes, 6,649 self-hosted minutes, and calculated exact pricing.
+
+
+### Prompt #147: Fetching Usage Metrics from GitHub Actions Dashboard
+- **Date / Timestamp:** 2026-11-23T20:42:00+05:30
+- **User Request:**
+  - Attempt to fetch the exact usage metrics data directly from `https://github.com/StillSomehowSane/asint_ais/actions/metrics/usage`.
+
+- **Status:** Tested GitHub REST API and explained why the web UI route requires browser export or billing scopes.
+
+
+### Prompt #148: Comprehensive Analysis of Exported Company Usage CSV Data
+- **Date / Timestamp:** 2026-11-23T20:44:00+05:30
+- **User Request:**
+  - Parse and analyze the complete exported CSV usage dataset from `StillSomehowSane/asint_ais` covering Nov 1 to Nov 23.
+  - Calculate exact totals, category distributions, hosted vs self-hosted breakdown, and cost impact under GitHub Team plan.
+
+- **Status:** Performed full analytical breakdown on raw usage CSV.
+
+
+### Prompt #149: Answer Sharan's Three Pricing Questions Based on Exact CSV Data
+- **Date / Timestamp:** 2026-11-23T20:47:00+05:30
+- **User Request:**
+  - Provide concise, exact calculations answering Sharan's three pricing questions using the real CSV usage metrics (8,962 total minutes: 6,679 self-hosted, 2,283 GitHub-hosted).
+
+- **Status:** Calculated exact dollars across all three scenarios and provided copy-ready response.
+
+
+### Prompt #150: Short & Sweet Price Comparison for Sharan
+- **Date / Timestamp:** 2026-11-23T20:49:00+05:30
+- **User Request:**
+  - Condense the three pricing answers into a very short and sweet copy-ready message.
+
+- **Status:** Delivered ultra-concise summary.
+
+
+### Prompt #151: Configure `APM-01 DC` Teams Channel ID & Channel Name in GCP Bot
+- **Date / Timestamp:** 2026-12-21T16:00:00+05:30
+- **User Request:**
+  - Update GCP files in the POC repo for `APM-01 DC` using the Teams channel link (`19:1476ed10dbdc40e4ac86664eba9d7b02@thread.tacv2`).
+  - Update `channelName` to `'APM-01 DC'` (keeping `'apm-01 dc deployment'` in `aliases`), update `gcp/test_routing.js`, run `node gcp/test_routing.js`, and commit + push to `origin/dev`.
+
+- **Activities:**
+  - Updated `apm01_dc` in [`gcp/environments.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/environments.js) with `channelId: '19:1476ed10dbdc40e4ac86664eba9d7b02@thread.tacv2'`, `channelName: 'APM-01 DC'`, and `'apm-01 dc deployment'` in `aliases`.
+  - Added `'APM-01 DC'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
+
+- **Status:** Completed and verified.

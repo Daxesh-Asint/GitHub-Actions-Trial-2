@@ -21,6 +21,7 @@ assert.strictEqual(ENVIRONMENTS.length, 45, 'Should have exactly 45 environments
 const expectedMappings = {
   'AIS-02 Deployment POC': 'trigger_ais02_deployment',
   'APM-01 Deployment POC': 'trigger_apm01_deployment',
+  'APM-01 DC': 'trigger_apm01_dc_deployment',
   'APM-01 DC Deployment': 'trigger_apm01_dc_deployment',
   'APM-01 DC AddIn Deployment': 'trigger_apm01_dc_addin_deployment',
   'APM-02 Deployment POC': 'trigger_apm02_deployment',
