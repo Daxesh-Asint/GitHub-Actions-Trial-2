@@ -53,11 +53,11 @@ const ENVIRONMENTS = [
   {
     id: 'demo',
     name: 'AsInt Demo',
-    channelId: '19:cca98dbf2ab94b3f99e143110e998c6d@thread.tacv2',
-    channelName: 'AsInt Demo Deployment POC',
+    channelId: '19:752b62da6b454074a26e0f854a505e76@thread.tacv2',
+    channelName: 'AsInt-Demo',
     dispatchEvent: 'trigger_asint_demo_deployment',
     tenantBranch: 'tenant/asint-demo',
-    aliases: ['asint demo', 'demo', 'asintdemo'],
+    aliases: ['asint demo', 'asint-demo', 'demo', 'asintdemo', 'asint demo deployment poc'],
     webhookEnvVar: 'TEAMS_WEBHOOK_DEMO_1'
   },
   {
@@ -259,21 +259,21 @@ const ENVIRONMENTS = [
   {
     id: 'demo_dc',
     name: 'AsInt Demo DC',
-    channelId: '',
-    channelName: 'AsInt Demo DC Deployment',
+    channelId: '19:b52e49c3461d42d292ccf2b13c3a3e0c@thread.tacv2',
+    channelName: 'AsInt-Demo DC',
     dispatchEvent: 'trigger_asint_demo_dc_deployment',
     tenantBranch: 'tenant/asint-demo-dc',
-    aliases: ['asint demo dc', 'demo dc', 'asintdemodc', 'asint-demo-dc'],
+    aliases: ['asint demo dc', 'asint-demo dc', 'demo dc', 'asintdemodc', 'asint-demo-dc', 'asint demo dc deployment'],
     webhookEnvVar: 'TEAMS_WEBHOOK_DEMO_DC_1'
   },
   {
     id: 'demo_dc_addin',
     name: 'AsInt Demo DC AddIn',
-    channelId: '',
-    channelName: 'AsInt Demo DC AddIn Deployment',
+    channelId: '19:d7406f9c409d4cd9823e2f4ab48f7f1c@thread.tacv2',
+    channelName: 'AsInt-Demo DC AddIn',
     dispatchEvent: 'trigger_asint_demo_dc_addin_deployment',
     tenantBranch: 'tenant/asint-demo-dc-addin',
-    aliases: ['asint demo dc addin', 'demo dc addin', 'asintdemodcaddin', 'asint-demo-dc-addin', 'demo addin', 'asint demo addin'],
+    aliases: ['asint demo dc addin', 'asint-demo dc addin', 'demo dc addin', 'asintdemodcaddin', 'asint-demo-dc-addin', 'demo addin', 'asint demo addin', 'asint demo dc addin deployment'],
     webhookEnvVar: 'TEAMS_WEBHOOK_DEMO_DC_ADDIN_1'
   },
   {

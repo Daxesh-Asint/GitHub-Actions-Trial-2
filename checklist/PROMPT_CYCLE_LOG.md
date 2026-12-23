@@ -2974,3 +2974,15 @@
   - Added `'APM-EIOT'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
 
 - **Status:** Completed and verified.
+
+
+### Prompt #155: Configure `AsInt-Demo`, `AsInt-Demo DC`, and `AsInt-Demo DC AddIn` Teams Channel IDs & Names in GCP Bot
+- **Date / Timestamp:** 2026-12-23T17:30:00+05:30
+- **User Request:**
+  - Update `channelId` and `channelName` in `gcp/` for `AsInt-Demo` (`19:752b62da6b454074a26e0f854a505e76@thread.tacv2`), `AsInt-Demo DC` (`19:b52e49c3461d42d292ccf2b13c3a3e0c@thread.tacv2`), and `AsInt-Demo DC AddIn` (`19:d7406f9c409d4cd9823e2f4ab48f7f1c@thread.tacv2`) without touching the GCP backup folder.
+
+- **Activities:**
+  - Updated `demo`, `demo_dc`, and `demo_dc_addin` in [`gcp/environments.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/environments.js).
+  - Added `'AsInt-Demo'`, `'AsInt-Demo DC'`, and `'AsInt-Demo DC AddIn'` checks in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
+
+- **Status:** Completed and verified.
