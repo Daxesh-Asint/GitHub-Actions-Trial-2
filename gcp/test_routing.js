@@ -26,6 +26,7 @@ const expectedMappings = {
   'APM-01 DC AddIn': 'trigger_apm01_dc_addin_deployment',
   'APM-01 DC AddIn Deployment': 'trigger_apm01_dc_addin_deployment',
   'APM-02 Deployment POC': 'trigger_apm02_deployment',
+  'APM-EIOT': 'trigger_apm_eiot_deployment',
   'APM-EIOT Deployment POC': 'trigger_apm_eiot_deployment',
   'AsInt Demo Deployment POC': 'trigger_asint_demo_deployment',
   'BAYSTAR Deployment POC': 'trigger_baystar_deployment',

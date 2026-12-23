@@ -2962,3 +2962,15 @@
   - Added `'APM-01 DC AddIn'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
 
 - **Status:** Completed and verified.
+
+
+### Prompt #154: Configure `APM-EIOT` Teams Channel ID & Channel Name in GCP Bot
+- **Date / Timestamp:** 2026-12-23T17:15:00+05:30
+- **User Request:**
+  - Update `APM-EIOT` `channelId` in `gcp/` in the POC repo (`19:c8330c935d4e4b3091b04c3eacdfb8e4@thread.tacv2`) without touching the GCP backup folder.
+
+- **Activities:**
+  - Updated `apmeiot` in [`gcp/environments.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/environments.js) with `channelId: '19:c8330c935d4e4b3091b04c3eacdfb8e4@thread.tacv2'`, `channelName: 'APM-EIOT'`, and `'apm-eiot deployment poc'` in `aliases`.
+  - Added `'APM-EIOT'` mapping check in [`gcp/test_routing.js`](file:///e:/4%29%20Copy/GitHub%20Actions%20Copy%202/just-for-poc-GitHub-/gcp/test_routing.js) and verified all 11 test suites passed (`node gcp/test_routing.js`).
+
+- **Status:** Completed and verified.

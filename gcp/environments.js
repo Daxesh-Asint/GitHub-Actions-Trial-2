@@ -43,11 +43,11 @@ const ENVIRONMENTS = [
   {
     id: 'apmeiot',
     name: 'APM-EIOT',
-    channelId: '19:79f3f9070bc9427ea854206ae633b721@thread.tacv2',
-    channelName: 'APM-EIOT Deployment POC',
+    channelId: '19:c8330c935d4e4b3091b04c3eacdfb8e4@thread.tacv2',
+    channelName: 'APM-EIOT',
     dispatchEvent: 'trigger_apm_eiot_deployment',
     tenantBranch: 'apm-eiot-temp-copy',
-    aliases: ['apm-eiot', 'apmeiot', 'eiot', 'asint-apm-eiot'],
+    aliases: ['apm-eiot', 'apmeiot', 'eiot', 'asint-apm-eiot', 'apm-eiot deployment poc'],
     webhookEnvVar: 'TEAMS_WEBHOOK_APMEIOT_1'
   },
   {
